@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 19 - Bootstrap Student Portal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+<body class="bg-light text-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">CampusPortal</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portalNav" aria-controls="portalNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="portalNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#overview">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+                <li class="nav-item"><a class="nav-link" href="#enrollment">Course Request</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
+    <div class="p-4 mb-4 bg-white border rounded-3 shadow-sm d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="badge text-bg-primary mb-1">Semester 1 &bull; CSE</span>
+            <h1 class="h3 fw-bold mb-1">Student Academic Portal</h1>
+            <p class="text-secondary mb-0">View course progress, check updates, and submit elective or lab requests.</p>
+        </div>
+        <a href="#enrollment" class="btn btn-primary">New Request</a>
+    </div>
+    <section id="overview" class="mb-4">
+        <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-secondary small fw-semibold">Attendance Standing</div>
+                        <div class="fs-3 fw-bold text-success my-1">90%</div>
+                        <p class="small text-muted mb-0">Eligible for all practical and end-term assessments.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-secondary small fw-semibold">Enrolled Subjects</div>
+                        <div class="fs-3 fw-bold text-primary my-1">5 Courses</div>
+                        <p class="small text-muted mb-0">Includes Web Technologies, C Programming &amp; Calculus.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-secondary small fw-semibold">Lab Submissions</div>
+                        <div class="fs-3 fw-bold text-dark my-1">19 / 20</div>
+                        <p class="small text-muted mb-0">Practical records and lab sheets up to date.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="row g-4">
+        <section id="courses" class="col-12 col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white fw-bold py-3">Active Courses</div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <div class="card h-100 border">
+                                <div class="card-body d-flex flex-column">
+                                    <span class="badge text-bg-info text-dark align-self-start mb-2">Web Lab</span>
+                                    <h2 class="h6 fw-bold">Web Technologies</h2>
+                                    <p class="small text-secondary flex-grow-1">HTML5 markup, CSS layouts, responsive breakpoints, and Bootstrap UI.</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm align-self-start">Open Syllabus</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="card h-100 border">
+                                <div class="card-body d-flex flex-column">
+                                    <span class="badge text-bg-secondary align-self-start mb-2">Core</span>
+                                    <h2 class="h6 fw-bold">Programming in C</h2>
+                                    <p class="small text-secondary flex-grow-1">Control flow, arrays, pointers, functions, and problem-solving labs.</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm align-self-start">Open Syllabus</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="enrollment" class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white fw-bold py-3">Submit Lab / Elective Form</div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="studentName" class="form-label">Student Name</label>
+                            <input type="text" class="form-control" id="studentName" placeholder="Enter full name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="studentEmail" class="form-label">University Email</label>
+                            <input type="email" class="form-control" id="studentEmail" placeholder="name@chitkara.edu.in" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="requestCategory" class="form-label">Request Type</label>
+                            <select class="form-select" id="requestCategory">
+                                <option selected>Lab Viva Slot</option>
+                                <option>Practical File Review</option>
+                                <option>Open Elective Query</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="remarks" class="form-label">Remarks</label>
+                            <textarea class="form-control" id="remarks" rows="2" placeholder="Add topic or preferred slot"></textarea>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                            <button type="reset" class="btn btn-outline-secondary">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+<footer class="bg-dark text-light py-3 mt-4 text-center small">
+    <div class="container"><p class="mb-0">&copy; 2026 CampusPortal | Experiment 19 Practical</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

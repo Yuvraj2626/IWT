@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 16 - Pseudo-Classes &amp; Pseudo-Elements</title>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; padding-bottom: 3rem; }
+    .page-header { background: linear-gradient(135deg, #1e1b4b, #4338ca); color: #ffffff; text-align: center; padding: 2.5rem 1.25rem; margin-bottom: 2rem; }
+    .page-header h1 { font-size: 2rem; display: inline-block; position: relative; padding: 0 2.2rem; margin-bottom: 0.4rem; }
+    .page-header h1::before, .page-header h1::after { content: "\2726"; position: absolute; top: 50%; transform: translateY(-50%); color: #a5b4fc; font-size: 1.2rem; }
+    .page-header h1::before { left: 0; }
+    .page-header h1::after { right: 0; }
+    .page-header p { color: #e0e7ff; font-size: 0.95rem; }
+    .nav-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; max-width: 960px; margin: 0 auto 2rem; padding: 0 1rem; }
+    .nav-bar a { text-decoration: none; color: #334155; background-color: #ffffff; border: 1px solid #cbd5e1; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+    .nav-bar a:first-child { border-color: #4338ca; color: #4338ca; }
+    .nav-bar a:hover, .nav-bar a:focus { background-color: #4338ca; color: #ffffff; border-color: #4338ca; outline: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
+    .card { background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05); }
+    .card h2 { font-size: 1.2rem; color: #0f172a; margin-bottom: 0.9rem; padding-bottom: 0.35rem; border-bottom: 2px solid #e2e8f0; }
+    .task-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .task-list li { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.7rem 0.9rem; }
+    .task-list li:nth-child(even) { background-color: #eef2ff; }
+    .task-list label { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.95rem; font-weight: 500; }
+    .task-list input[type="checkbox"] { accent-color: #4338ca; width: 17px; height: 17px; cursor: pointer; }
+    .task-list input[type="checkbox"]:checked + span::after { content: " — Completed"; color: #15803d; font-weight: 700; font-size: 0.85rem; }
+    .quote-box { background-color: #f1f5f9; border-left: 4px solid #4338ca; border-radius: 0 8px 8px 0; padding: 1.1rem 1.25rem; font-style: italic; color: #334155; }
+    .quote-box p::before { content: "\201C"; font-size: 1.35rem; font-weight: 700; color: #4338ca; margin-right: 0.25rem; }
+    .quote-box p::after { content: "\201D"; font-size: 1.35rem; font-weight: 700; color: #4338ca; margin-left: 0.2rem; }
+    .ext-link { display: inline-block; margin-top: 0.9rem; text-decoration: none; background-color: #0f172a; color: #ffffff; padding: 0.55rem 1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; transition: background-color 0.2s ease, transform 0.2s ease; }
+    .ext-link::after { content: " \2197"; font-size: 0.9rem; }
+    .ext-link:hover { background-color: #4338ca; transform: translateY(-2px); }
+    .note-input { width: 100%; margin-top: 0.85rem; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; color: #0f172a; }
+    .note-input:focus { outline: none; border-color: #4338ca; box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15); }
+</style>
+</head>
+<body>
+<header class="page-header">
+    <h1>CSS Pseudo-Classes &amp; Pseudo-Elements</h1>
+    <p>Interactive States and Generated Content with ::before and ::after</p>
+</header>
+<nav class="nav-bar" aria-label="Section Links">
+    <a href="#checklist">Checklist</a>
+    <a href="#quotes">Quotes &amp; Links</a>
+    <a href="#focus-demo">Focus State</a>
+</nav>
+<main class="container">
+    <section class="card" id="checklist">
+        <h2>1. Structural &amp; State Pseudo-Classes (:nth-child, :checked) + ::after</h2>
+        <ul class="task-list">
+            <li><label><input type="checkbox" checked><span>Practice :hover and :focus states</span></label></li>
+            <li><label><input type="checkbox"><span>Style alternating rows with :nth-child(even)</span></label></li>
+            <li><label><input type="checkbox"><span>Append status text using :checked + span::after</span></label></li>
+        </ul>
+    </section>
+    <section class="card" id="quotes">
+        <h2>2. Decorative &amp; Functional Content via ::before and ::after</h2>
+        <div class="quote-box">
+            <p>Clean CSS keeps HTML focused on structure while adding visual polish and cues through selectors.</p>
+        </div>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements" target="_blank" rel="noopener noreferrer" class="ext-link">MDN Pseudo-Elements Guide</a>
+    </section>
+    <section class="card" id="focus-demo">
+        <h2>3. Input :focus Pseudo-Class</h2>
+        <p>Click inside the field below to observe the <code>:focus</code> border and ring highlight:</p>
+        <input type="text" class="note-input" placeholder="Type a quick CSS note here...">
+    </section>
+</main>
+</body>
+</html>

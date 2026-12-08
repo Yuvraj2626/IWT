@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 17 - CSS Transforms, Transitions &amp; Keyframe Animations</title>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0f172a; color: #1e293b; line-height: 1.6; padding-bottom: 3.5rem; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatBadge { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); } 50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); } }
+    .site-header { background: linear-gradient(135deg, #1e1b4b, #0284c7); color: #ffffff; text-align: center; padding: 2.75rem 1.25rem; margin-bottom: 2.25rem; }
+    .live-pill { display: inline-block; background-color: #38bdf8; color: #0f172a; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.85rem; animation: floatBadge 2.8s ease-in-out infinite, pulseGlow 2.2s infinite; }
+    .site-header h1 { font-size: 2.05rem; margin-bottom: 0.45rem; animation: fadeSlideUp 0.7s ease-out both; }
+    .site-header p { color: #e0f2fe; font-size: 0.98rem; animation: fadeSlideUp 0.9s ease-out both; }
+    .showcase-grid { max-width: 1100px; margin: 0 auto; padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.75rem; }
+    .motion-card { background-color: #ffffff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25); animation: fadeSlideUp 0.8s ease-out both; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .motion-card:hover { transform: translateY(-8px); box-shadow: 0 20px 32px rgba(2, 132, 199, 0.25); }
+    .visual-frame { height: 170px; overflow: hidden; position: relative; }
+    .visual-box { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 2.2rem; font-weight: 800; letter-spacing: 1px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .box-transform { background: linear-gradient(135deg, #2563eb, #38bdf8); }
+    .box-transition { background: linear-gradient(135deg, #7c3aed, #c084fc); }
+    .box-keyframe { background: linear-gradient(135deg, #059669, #34d399); }
+    .motion-card:hover .visual-box { transform: scale(1.08) rotate(1.5deg); }
+    .card-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
+    .card-body h2 { font-size: 1.18rem; color: #0f172a; margin-bottom: 0.45rem; }
+    .card-body p { font-size: 0.92rem; color: #475569; margin-bottom: 1.25rem; flex: 1; }
+    .action-btn { align-self: flex-start; text-decoration: none; background-color: #0f172a; color: #ffffff; font-size: 0.9rem; font-weight: 600; padding: 0.6rem 1.15rem; border-radius: 8px; transition: background-color 0.25s ease, transform 0.25s ease, letter-spacing 0.25s ease; }
+    .action-btn:hover { background-color: #0284c7; transform: translateX(4px); letter-spacing: 0.4px; }
+    .action-btn:active { transform: scale(0.96); }
+    .site-footer { max-width: 1100px; margin: 2.5rem auto 0; padding: 0 1rem; text-align: center; color: #94a3b8; font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<header class="site-header">
+    <span class="live-pill">Motion &amp; Interaction</span>
+    <h1>CSS Transforms, Transitions &amp; Animations</h1>
+    <p>Smooth UI Feedback on Cards, Visual Blocks, Badges, and Buttons</p>
+</header>
+<main class="showcase-grid">
+    <article class="motion-card">
+        <div class="visual-frame"><div class="visual-box box-transform">SCALE</div></div>
+        <div class="card-body">
+            <h2>2D Transforms</h2>
+            <p>Hovering over the card shifts it upward with <code>translateY()</code> while zooming and slightly tilting the visual block using <code>scale()</code> and <code>rotate()</code>.</p>
+            <a href="#top" class="action-btn">Try Transform &rarr;</a>
+        </div>
+    </article>
+    <article class="motion-card">
+        <div class="visual-frame"><div class="visual-box box-transition">EASE</div></div>
+        <div class="card-body">
+            <h2>Smooth Transitions</h2>
+            <p>State changes on buttons, shadows, and colors animate smoothly over defined durations and timing functions instead of snapping abruptly.</p>
+            <a href="#top" class="action-btn">Hover Button &rarr;</a>
+        </div>
+    </article>
+    <article class="motion-card">
+        <div class="visual-frame"><div class="visual-box box-keyframe">MOTION</div></div>
+        <div class="card-body">
+            <h2>Keyframe Animations</h2>
+            <p><code>@keyframes</code> rules drive entrance motion (<code>fadeSlideUp</code>), continuous badge floating (<code>floatBadge</code>), and pulsing glow rings (<code>pulseGlow</code>).</p>
+            <a href="#top" class="action-btn">Inspect Keyframes &rarr;</a>
+        </div>
+    </article>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 Motion UI Lab | Experiment 17 Practical</p>
+</footer>
+</body>
+</html>

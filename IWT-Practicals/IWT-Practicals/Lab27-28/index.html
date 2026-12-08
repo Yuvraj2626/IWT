@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 14 - Responsive Food Menu (CSS Flexbox)</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #1e293b; line-height: 1.6; padding-bottom: 3rem; }
+        .menu-header { background: linear-gradient(135deg, #7c2d12, #ea580c); color: #ffffff; text-align: center; padding: 2.5rem 1.25rem; margin-bottom: 1.75rem; }
+        .menu-header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+        .menu-header p { color: #ffedd5; font-size: 0.95rem; }
+        .category-bar { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem; max-width: 1080px; margin: 0 auto 2rem; padding: 0 1rem; }
+        .filter-chip { background-color: #ffffff; color: #7c2d12; border: 1px solid #fdba74; border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.88rem; font-weight: 600; }
+        .filter-chip.active { background-color: #ea580c; color: #ffffff; border-color: #ea580c; }
+        .menu-grid { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 1.5rem; max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+        .food-card { flex: 1 1 290px; max-width: 340px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .food-card:hover { transform: translateY(-4px); box-shadow: 0 14px 24px rgba(15, 23, 42, 0.11); }
+        .food-banner { height: 125px; padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: flex-start; color: #ffffff; }
+        .banner-snacks { background: linear-gradient(135deg, #d97706, #fbbf24); }
+        .banner-mains { background: linear-gradient(135deg, #b91c1c, #f87171); }
+        .banner-beverages { background: linear-gradient(135deg, #0f766e, #2dd4bf); }
+        .banner-desserts { background: linear-gradient(135deg, #6d28d9, #a78bfa); }
+        .tag { background-color: rgba(15, 23, 42, 0.72); color: #ffffff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; padding: 0.25rem 0.65rem; border-radius: 999px; }
+        .price { background-color: #ffffff; color: #0f172a; font-size: 0.9rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 6px; }
+        .food-content { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+        .food-content h2 { font-size: 1.15rem; color: #0f172a; margin-bottom: 0.4rem; }
+        .food-content p { font-size: 0.9rem; color: #475569; margin-bottom: 1.1rem; flex: 1; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.85rem; border-top: 1px solid #f1f5f9; }
+        .prep-time { font-size: 0.82rem; color: #64748b; font-weight: 500; }
+        .order-btn { text-decoration: none; background-color: #ea580c; color: #ffffff; font-size: 0.85rem; font-weight: 600; padding: 0.45rem 0.9rem; border-radius: 6px; transition: background-color 0.2s ease; }
+        .order-btn:hover { background-color: #c2410c; }
+    </style>
+</head>
+<body>
+    <header class="menu-header">
+        <h1>Campus Cafe &amp; Kitchen</h1>
+        <p>Responsive Food Menu Built with CSS Flexbox Alignment, Direction, Wrapping &amp; Sizing</p>
+    </header>
+    <nav class="category-bar" aria-label="Menu Categories">
+        <span class="filter-chip active">All Items</span>
+        <span class="filter-chip">Snacks</span>
+        <span class="filter-chip">Mains</span>
+        <span class="filter-chip">Beverages</span>
+        <span class="filter-chip">Desserts</span>
+    </nav>
+    <main class="menu-grid">
+        <article class="food-card">
+            <div class="food-banner banner-snacks"><span class="tag">Snacks</span><span class="price">&#8377;80</span></div>
+            <div class="food-content">
+                <h2>Paneer Tikka Sandwich</h2>
+                <p>Toasted multigrain bread layered with spiced cottage cheese, bell peppers, and mint chutney.</p>
+                <div class="card-footer"><span class="prep-time">10 mins</span><a href="#" class="order-btn">Add Item</a></div>
+            </div>
+        </article>
+        <article class="food-card">
+            <div class="food-banner banner-mains"><span class="tag">Mains</span><span class="price">&#8377;160</span></div>
+            <div class="food-content">
+                <h2>Masala Paneer Bowl</h2>
+                <p>Steamed basmati rice served with slow-simmered tomato-onion paneer gravy and crisp salad.</p>
+                <div class="card-footer"><span class="prep-time">15 mins</span><a href="#" class="order-btn">Add Item</a></div>
+            </div>
+        </article>
+        <article class="food-card">
+            <div class="food-banner banner-beverages"><span class="tag">Beverages</span><span class="price">&#8377;95</span></div>
+            <div class="food-content">
+                <h2>Cold Brew Masala Chai</h2>
+                <p>Chilled spiced tea infusion with cardamom, ginger notes, and a smooth frothy finish.</p>
+                <div class="card-footer"><span class="prep-time">5 mins</span><a href="#" class="order-btn">Add Item</a></div>
+            </div>
+        </article>
+        <article class="food-card">
+            <div class="food-banner banner-desserts"><span class="tag">Desserts</span><span class="price">&#8377;110</span></div>
+            <div class="food-content">
+                <h2>Warm Chocolate Brownie</h2>
+                <p>Rich fudgy dark chocolate brownie with a soft center and roasted nut crunch.</p>
+                <div class="card-footer"><span class="prep-time">8 mins</span><a href="#" class="order-btn">Add Item</a></div>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annual College Fest 2026</title>
+    <style>
+        * { box-sizing: border-box; }
+        html { width: 100%; scroll-behavior: smooth; }
+        body { margin: 0; padding: 0; width: 100%; font-family: Arial, sans-serif; background-color: #EAF6FF; color: #102F50; overflow-x: hidden; }
+        .container { width: 100%; background-color: white; overflow: hidden; }
+        header { width: 100%; background: linear-gradient(120deg, #102F50, #176B9B, #55B5E8); color: white; text-align: center; padding: 30px 20px; }
+        header h1 { font-size: 38px; margin: 5px; letter-spacing: 1px; }
+        header p { font-size: 17px; margin: 10px; }
+        nav { width: 100%; background-color: #174A70; text-align: center; padding: 15px; }
+        nav a { color: white; text-decoration: none; margin: 0 25px; font-weight: bold; font-size: 17px; }
+        nav a:hover { color: #A9E1FF; }
+        section { width: calc(100% - 50px); padding: 25px 35px; margin: 20px 25px; background-color: #D5EEFF; border-radius: 12px; }
+        h2 { color: #103B60; margin-top: 0; font-size: 26px; }
+        p { font-size: 17px; line-height: 1.6; }
+        .welcome, .event-details { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+        .welcome div, .event-details div { flex: 1; }
+        .welcome img { width: 42%; height: 250px; object-fit: cover; border-radius: 12px; }
+        .event-details img { width: 38%; height: 230px; object-fit: cover; border-radius: 12px; }
+        .activities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .activity { background-color: #B8E1FA; padding: 22px 15px; text-align: center; border-radius: 12px; border: 1px solid #8CC9EF; }
+        .media { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: stretch; }
+        .media-box { background-color: #D5EEFF; padding: 22px; border-radius: 12px; text-align: center; min-width: 0; }
+        audio { width: 100%; margin-top: 15px; }
+        iframe { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 10px; margin-top: 15px; }
+        .register { text-align: center; padding: 30px; }
+        button { background-color: #174A70; color: white; padding: 14px 30px; border: none; border-radius: 8px; font-size: 17px; cursor: pointer; }
+        button:hover { background-color: #267EAE; }
+        footer { width: 100%; background-color: #102F50; color: white; text-align: center; padding: 18px; font-size: 15px; }
+        @media (max-width: 700px) {
+            section { width: calc(100% - 24px); margin: 12px; padding: 18px; }
+            .welcome, .event-details, .media { display: block; }
+            .welcome img, .event-details img { width: 100%; margin-top: 15px; }
+            .activities { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>ANNUAL COLLEGE FEST 2026</h1>
+        <p>Celebrating Talent, Creativity and Togetherness!</p>
+        <p><b>15 November 2026 | A Day Full of Fun and Excitement</b></p>
+    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#activities">Activities</a>
+        <a href="#media">Media</a>
+        <a href="#register">Register</a>
+    </nav>
+    <section id="home">
+        <div class="welcome">
+            <div>
+                <h2>Welcome to Our College Fest!</h2>
+                <p>Get ready for an unforgettable celebration of music, dance, art, technology and entertainment. Our Annual College Fest brings students together to showcase their talents and create wonderful memories.</p>
+                <p><b>Come, participate and make this day special!</b></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000" alt="College festival celebration">
+        </div>
+    </section>
+    <section id="about">
+        <h2>About the Event</h2>
+        <div class="event-details">
+            <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1000" alt="Live music event">
+            <div>
+                <p>The Annual College Fest is one of the most exciting events of our college. It provides a platform for students to express themselves and discover new interests.</p>
+                <p><b>Date:</b> 15 November 2026</p>
+                <p><b>Venue:</b> College Auditorium and Campus</p>
+                <p><b>Participants:</b> All College Students</p>
+            </div>
+        </div>
+    </section>
+    <section id="activities">
+        <h2>Our Exciting Activities</h2>
+        <div class="activities">
+            <div class="activity"><h3>Music</h3><p>Enjoy live singing and musical performances.</p></div>
+            <div class="activity"><h3>Dance</h3><p>Experience energetic and colourful dance shows.</p></div>
+            <div class="activity"><h3>Coding</h3><p>Show your creativity through exciting coding events.</p></div>
+            <div class="activity"><h3>Games</h3><p>Take part in fun games and exciting competitions.</p></div>
+        </div>
+    </section>
+    <section id="media">
+        <h2>Event Media Gallery</h2>
+        <div class="media">
+            <div class="media-box">
+                <h3>Event Music</h3>
+                <p>Listen to some music and enjoy the celebration!</p>
+                <audio controls preload="metadata">
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+            </div>
+            <div class="media-box">
+                <h3>Chitkara University Love Fest 2026</h3>
+                <p>Experience the energy of Chitkara's cultural celebrations, dance performances and DJ night!</p>
+                <iframe src="https://www.youtube.com/embed/Wh2gRFJYNq0" title="Chitkara University Love Fest 2026" allowfullscreen></iframe>
+                <p><a href="https://www.youtube.com/watch?v=Wh2gRFJYNq0" target="_blank">Watch on YouTube</a></p>
+            </div>
+        </div>
+    </section>
+    <section id="register" class="register">
+        <h2>Be a Part of the Celebration!</h2>
+        <p>Don't miss this amazing opportunity to participate, perform and enjoy. Register now!</p>
+        <a href="mailto:fest@example.com"><button>Register Now</button></a>
+    </section>
+    <footer>
+        <p>&copy; 2026 Annual College Fest | All Rights Reserved</p>
+        <p>Designed with HTML5 and CSS3</p>
+    </footer>
+</div>
+</body>
+</html>

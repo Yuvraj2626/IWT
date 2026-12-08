@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 15 - Responsive News Portal</title>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #1e293b; line-height: 1.6; }
+    .top-nav { background-color: #0f172a; color: #ffffff; padding: 0.9rem 4%; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; color: #f8fafc; text-decoration: none; }
+    .brand span { color: #ef4444; }
+    .nav-links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: #ffffff; }
+    .breaking-hero { min-height: 36vh; max-height: 460px; width: 100%; background: linear-gradient(135deg, #7f1d1d, #dc2626); color: #ffffff; padding: 2rem 4%; display: flex; flex-direction: column; justify-content: center; }
+    .breaking-badge { align-self: flex-start; background-color: #ffffff; color: #991b1b; font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 0.25rem 0.65rem; border-radius: 4px; margin-bottom: 0.75rem; }
+    .breaking-hero h1 { font-size: clamp(1.45rem, 3.6vw, 2.6rem); line-height: 1.2; max-width: 24ch; margin-bottom: 0.65rem; }
+    .breaking-hero p { font-size: clamp(0.92rem, 1.4vw, 1.08rem); color: #fee2e2; max-width: 62ch; }
+    .portal-container { width: 92%; max-width: 1200px; margin: 1.75rem auto; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .section-heading { font-size: 1.25rem; color: #0f172a; margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid #dc2626; }
+    .stories-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .story-card { background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .category-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #dc2626; margin-bottom: 0.4rem; }
+    .story-card h2 { font-size: 1.12rem; line-height: 1.35; color: #0f172a; margin-bottom: 0.5rem; }
+    .story-card p { font-size: 0.92rem; color: #475569; margin-bottom: 0.9rem; }
+    .story-meta { font-size: 0.8rem; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 0.65rem; }
+    .trending-panel { background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; align-self: start; }
+    .trending-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .trending-list li { padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem; }
+    .trending-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .trending-list span { display: block; font-size: 0.78rem; color: #64748b; margin-top: 0.2rem; }
+    .portal-footer { background-color: #0f172a; color: #cbd5e1; text-align: center; padding: 1.25rem 4%; margin-top: 2.5rem; font-size: 0.88rem; }
+    @media (min-width: 768px) {
+        .top-nav { flex-direction: row; justify-content: space-between; padding: 1rem 5%; }
+        .breaking-hero { min-height: 40vh; padding: 2.5rem 5%; }
+        .stories-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+        .portal-container { grid-template-columns: 2.4fr 1fr; gap: 2rem; }
+        .breaking-hero { min-height: 42vh; }
+    }
+</style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Primary Navigation">
+    <a href="#" class="brand">DAILY<span>PULSE</span></a>
+    <ul class="nav-links">
+        <li><a href="#top-stories">Top Stories</a></li>
+        <li><a href="#tech">Technology</a></li>
+        <li><a href="#campus">Campus</a></li>
+        <li><a href="#trending">Trending</a></li>
+    </ul>
+</nav>
+<header class="breaking-hero">
+    <span class="breaking-badge">Live Update</span>
+    <h1>Next-Gen Web Standards Reshape Mobile &amp; Desktop Reading</h1>
+    <p>Publishers adopt fluid typography, viewport-aware containers, and responsive grids to keep articles legible across every screen size.</p>
+</header>
+<main class="portal-container" id="top-stories">
+    <section aria-labelledby="latest-heading">
+        <h2 class="section-heading" id="latest-heading">Latest News</h2>
+        <div class="stories-grid">
+            <article class="story-card" id="tech">
+                <div><span class="category-tag">Technology</span><h2>Why Relative Units Improve Accessibility</h2><p>Using <code>rem</code> and <code>em</code> lets users scale text smoothly without breaking card spacing or button alignment.</p></div>
+                <div class="story-meta">Tech Desk &bull; 4 min read</div>
+            </article>
+            <article class="story-card" id="campus">
+                <div><span class="category-tag">Campus</span><h2>Annual Tech &amp; Cultural Fest Prepares Stage</h2><p>Student organizers finalize schedules, stage lighting, and interactive workshops ahead of the winter showcase.</p></div>
+                <div class="story-meta">Campus Beat &bull; 3 min read</div>
+            </article>
+            <article class="story-card">
+                <div><span class="category-tag">Science</span><h2>Open-Source Tools Speed Up Lab Workflows</h2><p>Command-line utilities and version control practices help student teams track changes and debug faster.</p></div>
+                <div class="story-meta">Research &bull; 5 min read</div>
+            </article>
+            <article class="story-card">
+                <div><span class="category-tag">Design</span><h2>Designing Clean Breakpoints for All Devices</h2><p>Starting with a single-column mobile layout and expanding at tablet and desktop widths keeps interfaces predictable.</p></div>
+                <div class="story-meta">UI/UX &bull; 4 min read</div>
+            </article>
+        </div>
+    </section>
+    <aside class="trending-panel" id="trending" aria-labelledby="trending-heading">
+        <h2 class="section-heading" id="trending-heading">Trending Now</h2>
+        <ul class="trending-list">
+            <li>1. Fluid layouts vs. fixed pixel templates<span>Updated 25 mins ago</span></li>
+            <li>2. How media queries adapt multi-column grids<span>Updated 1 hour ago</span></li>
+            <li>3. Faster page loads with clean semantic markup<span>Updated 2 hours ago</span></li>
+            <li>4. Keyboard focus and readable contrast on mobile<span>Updated 3 hours ago</span></li>
+        </ul>
+    </aside>
+</main>
+<footer class="portal-footer">
+    <p>&copy; 2026 DailyPulse News Portal | Responsive Design Practical</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 18 - Bootstrap Grid System &amp; Utility Classes</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+<body class="bg-light text-dark">
+<header class="bg-primary text-white py-5 mb-4 shadow-sm">
+    <div class="container text-center">
+        <span class="badge text-bg-light text-primary mb-2 px-3 py-2 rounded-pill fw-semibold">Bootstrap 5 Layout</span>
+        <h1 class="fw-bold mb-2">Web Page Layout with Bootstrap Grid</h1>
+        <p class="lead mb-0 text-white-50">Responsive 12-column rows, columns, gutters, and utility classes</p>
+    </div>
+</header>
+<main class="container pb-5">
+    <section class="mb-5">
+        <h2 class="h4 fw-bold border-bottom border-2 border-primary pb-2 mb-4">1. Responsive Column Grid</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="p-4 bg-white border rounded-3 shadow-sm h-100 d-flex flex-column">
+                    <span class="badge text-bg-primary align-self-start mb-2">Grid</span>
+                    <h3 class="h5 fw-bold">12-Column System</h3>
+                    <p class="text-secondary small flex-grow-1">Columns scale from full width on small screens (<code>col-12</code>) to two columns on medium screens (<code>col-md-6</code>) and three columns on large screens (<code>col-lg-4</code>).</p>
+                    <a href="#asymmetric-row" class="btn btn-outline-primary btn-sm mt-2 align-self-start">See Column Split</a>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="p-4 bg-white border rounded-3 shadow-sm h-100 d-flex flex-column">
+                    <span class="badge text-bg-success align-self-start mb-2">Spacing</span>
+                    <h3 class="h5 fw-bold">Gutters &amp; Padding</h3>
+                    <p class="text-secondary small flex-grow-1"><code>g-4</code> adds even horizontal and vertical gaps between grid columns, while <code>p-4</code> and <code>mb-3</code> control inner and outer spacing.</p>
+                    <a href="#asymmetric-row" class="btn btn-outline-success btn-sm mt-2 align-self-start">See Spacing</a>
+                </div>
+            </div>
+            <div class="col-12 col-md-12 col-lg-4">
+                <div class="p-4 bg-white border rounded-3 shadow-sm h-100 d-flex flex-column">
+                    <span class="badge text-bg-dark align-self-start mb-2">Utilities</span>
+                    <h3 class="h5 fw-bold">Helper Classes</h3>
+                    <p class="text-secondary small flex-grow-1">Utility classes like <code>d-flex</code>, <code>flex-column</code>, <code>h-100</code>, <code>rounded-3</code>, and <code>shadow-sm</code> build clean UI blocks fast.</p>
+                    <a href="#asymmetric-row" class="btn btn-outline-dark btn-sm mt-2 align-self-start">See Utilities</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="asymmetric-row">
+        <h2 class="h4 fw-bold border-bottom border-2 border-primary pb-2 mb-4">2. Main Content &amp; Sidebar Grid (8 : 4)</h2>
+        <div class="row g-4">
+            <div class="col-12 col-lg-8">
+                <div class="p-4 bg-white border rounded-3 shadow-sm h-100">
+                    <h3 class="h5 fw-bold text-primary mb-2">Primary Content Area (<code>col-lg-8</code>)</h3>
+                    <p class="text-secondary mb-3">On large viewports, this column spans 8 out of 12 grid tracks while the adjacent panel spans 4 tracks. On smaller screens, both stack cleanly into a single column.</p>
+                    <div class="p-3 bg-primary-subtle text-primary-emphasis rounded-2 border border-primary-subtle small">
+                        <strong>Tip:</strong> Combine <code>container</code>, <code>row</code>, and <code>col-*</code> in order so column gutters align properly.
+                    </div>
+                </div>
+            </div>
+            <aside class="col-12 col-lg-4">
+                <div class="p-4 bg-white border rounded-3 shadow-sm h-100">
+                    <h3 class="h5 fw-bold mb-3">Quick Summary (<code>col-lg-4</code>)</h3>
+                    <ul class="list-group list-group-flush small">
+                        <li class="list-group-item px-0 d-flex justify-content-between"><span>Total Grid Columns</span><span class="fw-bold">12</span></li>
+                        <li class="list-group-item px-0 d-flex justify-content-between"><span>Row Gutter Class</span><span class="fw-bold text-primary">g-4</span></li>
+                        <li class="list-group-item px-0 d-flex justify-content-between"><span>Equal Card Height</span><span class="fw-bold text-success">h-100</span></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </section>
+</main>
+<footer class="bg-dark text-light py-3 text-center small">
+    <div class="container"><p class="mb-0">&copy; 2026 Bootstrap Grid Lab | Experiment 18 Practical</p></div>
+</footer>
+</body>
+</html>

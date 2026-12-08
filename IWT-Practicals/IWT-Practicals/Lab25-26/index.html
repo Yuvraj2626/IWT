@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 13 - Product &amp; Service Card Layout</title>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f6; color: #1e293b; line-height: 1.6; padding-bottom: 3rem; }
+    .page-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #ffffff; text-align: center; padding: 2.5rem 1.25rem; margin-bottom: 2rem; }
+    .page-header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .page-header p { color: #cbd5e1; font-size: 0.95rem; }
+    .cards-wrapper { max-width: 1080px; margin: 0 auto; padding: 0 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+    .service-card { width: 310px; min-height: 390px; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; margin: 0.25rem; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 14px 26px rgba(15, 23, 42, 0.14); }
+    .card-banner { width: 100%; height: 145px; padding: 1rem; display: flex; justify-content: flex-end; align-items: flex-start; border-bottom: 2px solid #e2e8f0; }
+    .banner-web { background: linear-gradient(135deg, #2563eb, #38bdf8); }
+    .banner-dsa { background: linear-gradient(135deg, #059669, #34d399); }
+    .banner-linux { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+    .badge { background-color: rgba(15, 23, 42, 0.75); color: #ffffff; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; padding: 0.3rem 0.65rem; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; }
+    .badge-alt { background-color: #064e3b; }
+    .badge-pro { background-color: #4c1d95; }
+    .card-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
+    .card-body h2 { font-size: 1.2rem; color: #0f172a; margin-bottom: 0.4rem; }
+    .price { font-size: 1.15rem; font-weight: 700; color: #2563eb; margin-bottom: 0.75rem; }
+    .desc { font-size: 0.92rem; color: #475569; margin-bottom: 1.25rem; flex: 1; }
+    .btn { display: block; width: 100%; text-align: center; text-decoration: none; background-color: #0f172a; color: #ffffff; font-weight: 600; font-size: 0.92rem; padding: 0.7rem 1rem; border: 2px solid #0f172a; border-radius: 8px; transition: background-color 0.2s ease, color 0.2s ease; }
+    .btn:hover { background-color: #ffffff; color: #0f172a; }
+</style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>Tech &amp; Learning Services</h1>
+        <p>Demonstrating CSS Box Model, Sizing, Spacing, Borders &amp; Backgrounds</p>
+    </header>
+    <main class="cards-wrapper">
+        <article class="service-card">
+            <div class="card-banner banner-web"><span class="badge">Popular</span></div>
+            <div class="card-body">
+                <h2>Web Development Bootcamp</h2>
+                <p class="price">&#8377;2,499</p>
+                <p class="desc">Hands-on training covering semantic HTML5, modern CSS3 layouts, box model mechanics, and responsive design.</p>
+                <a href="#" class="btn">View Course</a>
+            </div>
+        </article>
+        <article class="service-card">
+            <div class="card-banner banner-dsa"><span class="badge badge-alt">Core</span></div>
+            <div class="card-body">
+                <h2>C &amp; Logic Lab Pack</h2>
+                <p class="price">&#8377;1,799</p>
+                <p class="desc">Structured practice sets, debugging walkthroughs, and exam-focused problem solving for foundational programming.</p>
+                <a href="#" class="btn">View Course</a>
+            </div>
+        </article>
+        <article class="service-card">
+            <div class="card-banner banner-linux"><span class="badge badge-pro">Pro</span></div>
+            <div class="card-body">
+                <h2>Linux &amp; Git Essentials</h2>
+                <p class="price">&#8377;1,499</p>
+                <p class="desc">Practical guide to terminal commands, file permissions, shell workflows, and repository collaboration.</p>
+                <a href="#" class="btn">View Course</a>
+            </div>
+        </article>
+    </main>
+</body>
+</html>
